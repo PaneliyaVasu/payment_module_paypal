@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy with PayPal</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 40px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      }
+
+      /* GRID CONTAINER */
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .offer {
+        position: absolute;
+        top: 15px;
+        left: -40px;
+        background: #ff9800;
+        color: white;
+        padding: 6px 45px;
+        transform: rotate(-45deg);
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .image {
+        background: #ffffff;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .image img {
+        width: 160px;
+      }
+
+      .content {
+        padding: 20px;
+        text-align: center;
+      }
+
+      .content h1 {
+        margin: 10px 0;
+        font-size: 22px;
+        color: #333;
+      }
+
+      .content p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2c5364;
+        margin: 15px 0;
+      }
+
+      .price span {
+        font-size: 14px;
+        color: #999;
+        text-decoration: line-through;
+        margin-left: 8px;
+      }
+
+      button {
+        width: 100%;
+        background: #ffc439;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ffb300;
+      }
+
+      .footer {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- CARD 1 -->
+      <form action="/pay" method="post">
+        <input type="hidden" name="name" value="T-Shirt" />
+        <input
+          type="hidden"
+          name="description"
+          value="Premium Cotton · Node.js Style"
+        />
+        <input type="hidden" name="price" value="20" />
+        <div class="card">
+          <div class="offer">20% OFF</div>
+          <div class="image">
+            <img
+              src="data:image/jpeg;base64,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"
+            />
+          </div>
+          <div class="content">
+            <h1>T-Shirt</h1>
+            <p>Premium Cotton · Node.js Style</p>
+            <div class="price">$20 <span>$25</span></div>
+            <button type="submit">🅿 Buy with PayPal</button>
+            <div class="footer">Secure checkout</div>
+          </div>
+        </div>
+      </form>
+
+      <!-- CARD 2 -->
+      <form action="/pay" method="post">
+        <input type="hidden" name="name" value="Hoodie" />
+        <input
+          type="hidden"
+          name="description"
+          value="Winter Wear · Developer Edition"
+        />
+        <input type="hidden" name="price" value="35" />
+        <div class="card">
+          <div class="offer">NEW</div>
+          <div class="image">
+            <img
+              style="background-color: white"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbXWR7IkELzZSgv2pruBQmdSmNT9ZFVDp0Iw&s"
+            />
+          </div>
+          <div class="content">
+            <h1>Hoodie</h1>
+            <p>Winter Wear · Developer Edition</p>
+            <div class="price">$35 <span>$45</span></div>
+            <button type="submit">🅿 Buy with PayPal</button>
+            <div class="footer">Secure checkout</div>
+          </div>
+        </div>
+      </form>
+
+      <!-- CARD 3 -->
+      <form action="/pay" method="post">
+        <input type="hidden" name="name" value="Cap" />
+        <input
+          type="hidden"
+          name="description"
+          value="Winter Wear · Developer Edition"
+        />
+        <input type="hidden" name="price" value="10" />
+        <div class="card">
+          <div class="offer">HOT</div>
+          <div class="image">
+            <img
+              src="data:image/jpeg;base64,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"
+            />
+          </div>
+          <div class="content">
+            <h1>Cap</h1>
+            <p>Casual Wear · JS Edition</p>
+            <div class="price">$10 <span>$15</span></div>
+            <button type="submit">🅿 Buy with PayPal</button>
+            <div class="footer">Secure checkout</div>
+          </div>
+        </div>
+      </form>
+
+      <!-- CARD 4 -->
+      <form action="/pay" method="post">
+        <input type="hidden" name="name" value="Shoes" />
+        <input
+          type="hidden"
+          name="description"
+          value="Winter Wear · Developer Edition"
+        />
+        <input type="hidden" name="price" value="50" />
+        <div class="card">
+          <div class="offer">SALE</div>
+          <div class="image">
+            <img
+              src="data:image/jpeg;base64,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"
+            />
+          </div>
+          <div class="content">
+            <h1>Shoes</h1>
+            <p>Comfort Fit · Coding Hours</p>
+            <div class="price">$50 <span>$70</span></div>
+            <button type="submit">🅿 Buy with PayPal</button>
+            <div class="footer">Secure checkout</div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

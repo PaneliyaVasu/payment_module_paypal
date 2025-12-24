@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Order Success</title>
+  </head>
+  <body>
+    <h1>✅ Payment Successful</h1>
+
+    <p><strong>Transaction ID:</strong> <%= order.transactionId %></p>
+    <p><strong>Amount:</strong> <%= order.amount %> <%= order.currency %></p>
+    <p><strong>Email:</strong> <%= order.payerEmail %></p>
+
+    <a href="/">Go Home</a>
+  </body>
+</html>
